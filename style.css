@@ -55,8 +55,8 @@ h1, h2, h3 { font-family: var(--display); }
 .note-star { font-size: 26px; }
 .hero-visual { grid-column: 7 / span 6; grid-row: 1; align-self: stretch; position: relative; min-height: 450px; }
 .hero-image { position: absolute; inset: 4% 0 4% 12%; background: url("https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1400&q=85") center/cover; border-radius: 48% 48% 3px 3px; mix-blend-mode: multiply; }
-.hero-visual::before { content: ""; width: 75%; aspect-ratio: 1; position: absolute; right: -10%; top: 5%; border: 1px solid rgba(21,21,21,.35); border-radius: 50%; z-index: 1; }
-.hero-can { position: absolute; z-index: 2; top: 15%; left: 33%; height: 68%; aspect-ratio: .46; background: linear-gradient(100deg, #d6f744 0%, #edff70 24%, #d6f744 58%, #9ab81d 100%); border: 1px solid rgba(30,45,5,.35); border-radius: 18% 18% 15% 15% / 5% 5% 4% 4%; box-shadow: 22px 28px 34px rgba(0,0,0,.21); transform: rotate(-8deg); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.hero-can { position: absolute; z-index: 2; top: 15%; left: 43%; height: 68%; aspect-ratio: .46; filter: drop-shadow(22px 28px 34px rgba(0,0,0,.21)); transform: rotate(-8deg); display: grid; place-items: center; }
+.hero-can img { position: absolute; left: 50%; top: 50%; width: 250%; height: 250%; object-fit: contain; transform: translate(-50%, -50%); }
 .can-top, .can-bottom, .product-can-top { position: absolute; left: 8%; right: 8%; height: 3%; top: 1%; background: linear-gradient(#c5c5bd, #f5f4e8 50%, #888980); border-radius: 50%; }
 .can-bottom { top: auto; bottom: 1%; }
 .can-brand { width: 62%; height: 14%; object-fit: contain; }
@@ -91,15 +91,18 @@ h1, h2, h3 { font-family: var(--display); }
 .flavour-berry { background: #d4b9ff; }
 .flavour-number, .flavour-bottom { position: relative; z-index: 1; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
 .flavour-card h3 { z-index: 1; position: relative; margin: 0; font-size: clamp(43px, 5.2vw, 72px); line-height: .83; letter-spacing: -.06em; font-weight: 500; }
-.fruit-orbit { position: absolute; right: 10%; top: 19%; width: 46%; aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(80px, 13vw, 180px); border: 1px solid rgba(21,21,21,.45); border-radius: 50%; opacity: .55; transform: rotate(-20deg); }
-.flavour-card:nth-child(2) .fruit-orbit { border-radius: 36% 64% 42% 58%; transform: rotate(25deg); }
+.fruit-orbit { position: absolute; right: -60px; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: 82% 50%; opacity: 1; transform: rotate(-12deg); z-index: 1; }
+.flavour-card:nth-child(2) .fruit-orbit { transform: rotate(10deg); }
+.flavour-card:nth-child(3) .fruit-orbit { transform: rotate(-5deg); }
 .flavour-bottom { border-top: 1px solid rgba(21,21,21,.45); padding-top: 10px; display: flex; justify-content: space-between; }
 .flavour-bottom b { font-size: 15px; }
 .flavour-foot { display: flex; justify-content: space-between; margin-top: 17px; font-size: 8px; font-weight: 700; letter-spacing: .07em; }
 .flavour-foot a span { margin-left: 10px; font-size: 14px; }
 .manifesto { min-height: 500px; background: var(--ink); color: white; position: relative; overflow: hidden; }
-.manifesto-image { grid-column: 1 / span 7; background: url("https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=1300&q=85") center/cover; min-height: 500px; opacity: .86; }
-.manifesto-copy { grid-column: 8 / span 5; padding: 64px clamp(24px, 5vw, 75px) 55px 20px; position: relative; align-self: center; }
+.manifesto-image { display: none; }
+.manifesto-copy { grid-column: 1 / -1; max-width: 720px; justify-self: center; padding: 64px clamp(24px, 5vw, 75px) 55px; position: relative; align-self: center; text-align: center; }
+.manifesto-copy p { margin-left: auto; margin-right: auto; }
+.manifesto-copy .button { margin-left: auto; margin-right: auto; }
 .manifesto-copy .section-kicker { color: var(--lime); }
 .manifesto-copy h2 { margin: 35px 0 20px; font-size: clamp(47px, 6vw, 82px); line-height: .9; letter-spacing: -.055em; }
 .manifesto-copy h2 em { color: var(--lime); font-weight: 400; }
@@ -122,7 +125,7 @@ h1, h2, h3 { font-family: var(--display); }
 .ingredients-copy p { max-width: 340px; font-size: 12px; margin-bottom: 25px; }
 .ingredients-art { grid-column: 8 / span 4; aspect-ratio: 1.15; position: relative; display: grid; place-items: center; }
 .ingredient-ring { width: 65%; aspect-ratio: 1; border: 1px solid var(--ink); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-15deg); position: relative; z-index: 1; background: var(--lime); }
-.ingredient-ring span { font: 700 10px/1.3 var(--display); text-align: center; letter-spacing: .06em; }
+.ingredient-ring span { font: 700 20px/1.3 var(--display); text-align: center; letter-spacing: .06em; }
 .ingredient-ring i { font-size: 61px; line-height: 1; font-style: normal; }
 .ingredient-caption { position: absolute; z-index: 2; right: 0; bottom: 8%; width: 112px; height: 112px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--orange); font-size: 10px; line-height: 1.2; text-align: center; transform: rotate(10deg); }
 .ingredient-caption b { font: 700 12px var(--display); }
@@ -180,9 +183,8 @@ h1, h2, h3 { font-family: var(--display); }
 .product-peach .product-art { background: #ffb58e; }
 .product-berry .product-art { background: #d4b9ff; }
 .product-count { position: absolute; top: 15px; left: 16px; font-size: 8px; font-weight: 700; }
-.product-can { position: relative; width: 24%; height: 67%; background: linear-gradient(100deg, #c8e642, #f3ff88 30%, #cde73a 72%, #8ea92c); border: 1px solid rgba(21,21,21,.35); border-radius: 16% 16% 13% 13% / 4%; box-shadow: 15px 20px 24px rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-7deg); }
-.product-peach .product-can { background: linear-gradient(100deg, #ff9d69, #ffd3a5 33%, #ff9b68 75%, #d06544); }
-.product-berry .product-can { background: linear-gradient(100deg, #b291ec, #ead8ff 35%, #ae8ae2 76%, #6d4e9c); }
+.product-can { position: relative; width: 24%; height: 67%; filter: drop-shadow(15px 20px 24px rgba(0,0,0,.18)); display: grid; place-items: center; transform: rotate(-7deg); }
+.product-can img { position: absolute; left: 50%; top: 50%; width: 250%; height: 250%; object-fit: contain; transform: translate(-50%, -50%); }
 .product-can-top { height: 3%; }
 .product-can-logo { width: 66%; height: 14%; object-fit: contain; }
 .product-fruit { font-size: clamp(30px, 5vw, 65px); line-height: 1; margin: 9px 0; }
@@ -319,7 +321,7 @@ h1, h2, h3 { font-family: var(--display); }
   .flavour-card:nth-child(n) { grid-column: span 3; min-height: 245px; padding: 13px; }
   .flavour-card:last-child { grid-column: 2 / span 4; min-height: 230px; }
   .flavour-card h3 { font-size: clamp(38px, 10vw, 55px); }
-  .fruit-orbit { font-size: 95px; }
+  .fruit-orbit { width: 100%; height: 100%; object-position: 78% 50%; }
   .flavour-bottom { font-size: 6px; }
   .flavour-foot { font-size: 7px; }
   .manifesto { display: flex; flex-direction: column; }
